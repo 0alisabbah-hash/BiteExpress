@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Cheeseburger",
+    "price": 8,
+    "img": "burger",
+    "description": "Juicy beef patty with melted cheese."
+  },
+  {
+    "id": 2,
+    "name": "Pepperoni Pizza",
+    "price": 12,
+    "img": "pizza",
+    "description": "Classic pizza with loaded pepperoni."
+  },
+  {
+    "id": 3,
+    "name": "Chicken Wings",
+    "price": 7,
+    "img": "wings",
+    "description": "Crunchy Fried wings with multiple sauce options."
+  }
+]
