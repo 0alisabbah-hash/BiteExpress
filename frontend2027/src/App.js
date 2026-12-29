@@ -7,14 +7,18 @@ import About from "./Pages/About";
 import OrderTracker from "./Pages/OrderTracker";
 import Navbar from "./Components/Navbar";
 import Footer from "./Components/Footer";
-import { useState } from "react";
+import axios from "axios";
 import Cart from "./Pages/Cart";
 
 const App = ()=>{
-  const [cart, setCart] = useState([]);
+  const addToCart = async (item) => {
+    try {
+      await axios.post("http://localhost:5000/api/cart", { menu_item_id: item.id });
+    } 
+     catch (err) {
+      console.log(err);
 
-  const addToCart = (item) => {
-    setCart([...cart, item]);
+     }
   };
 
   return(
@@ -23,7 +27,7 @@ const App = ()=>{
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/menu" element={<Menu addToCart={addToCart} />} />
-        <Route path="/cart" element={<Cart cart={cart} />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact/>} />
         <Route path="/tracker" element={<OrderTracker/>} />
