@@ -12,6 +12,7 @@ const Navbar = () => {
         <Link to="/about">About</Link>
         <Link to="/contact">Contact</Link>
         <Link to="/tracker">Track Order</Link>
+        <Link to="/manage">Manage Menu </Link>
       </div>
     </div>
   );

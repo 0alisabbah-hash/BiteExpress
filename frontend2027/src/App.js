@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from "./Pages/Home";
 import Menu from "./Pages/Menu";
 import Contact from "./Pages/Contact";
+import ManageMenu from "./Pages/ManageMenu";
 import About from "./Pages/About";
 import OrderTracker from "./Pages/OrderTracker";
 import Navbar from "./Components/Navbar";
@@ -31,6 +32,7 @@ const App = ()=>{
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact/>} />
         <Route path="/tracker" element={<OrderTracker/>} />
+        <Route path="/manage" element={<ManageMenu />} />
       </Routes>
       <Footer />
     </Router>

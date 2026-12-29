@@ -1,0 +1,51 @@
+.manage {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+.manage-table {
+  overflow-x: auto;
+}
+
+.manage table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.manage th,
+.manage td {
+  border: 1px solid #d9dee7;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.manage button {
+  padding: 3px 12px;
+  border: 1px solid #d9dee7;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.manage button.update {
+  color: #5b3fd1;
+  border-color: #5b3fd1;
+}
+.manage button.delete {
+  color: #c0392b;
+  border-color: #c0392b;
+}
+
+.item-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.item-form input,
+.item-form select {
+  padding: 5px 8px;
+  border: 1px solid #d9dee7;
+  border-radius: 6px;
+}
