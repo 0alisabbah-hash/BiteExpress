@@ -1,56 +1,81 @@
 import express from "express";
 import cors from "cors";
-
-import { readFile, writeFile } from "fs/promises";
-import { fileURLToPath } from "url";
-import path from "path";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_FILE = path.join(__dirname, "./Data/data.json");
+import mysql from "mysql";
 
 const app = express();
+
 app.use(cors());
 app.use(express.json());
 app.use(express.static("public"));
 
-const readData = async () => JSON.parse(await readFile(DATA_FILE, "utf-8"));
-const saveData = (data) => writeFile(DATA_FILE, JSON.stringify(data, null, 2));
+app.get("/", (req, res) => {
+  res.json("Default API , Server is Running");
+});
 
-app.get("/api/menu", async (req, res) => {
-  try {
-    res.json(await readData());
-  } catch (err) {
-    res.status(500).json({ error: "Could not read data file" });
+const db = mysql.createConnection({
+  host: "localhost",
+  user: "root",
+  password: "",
+  database: "biteexpress",
+});
+
+db.connect((err) => {
+  if (err) {
+    console.log("Database connection error:", err);
+  } else {
+  console.log("Connected to the database!");
   }
 });
 
-app.post("/api/menu", async (req, res) => {
-  try {
-    const { name, price, img, description } = req.body;
+app.get("/api/menu", (req, res) => {
+  const q = "SELECT * FROM menu_items";
+  db.query(q, (err, data) => {
+  if (err) return res.status(500).json(err);
+    return res.json(data);
+ } );
+} );
 
-    if (!name || price === undefined || !img || !description) {
-      return res.status(400).json({ error: "All fields are required" });
+app.post("/api/menu", (req, res) => {
+  const { name, price, img, description } = req.body;
+  if (!name || !price || !img || !description) {
+    return res.status(400).json({ error: "All fields are required" });
+
+  }
+
+  const q = "INSERT INTO menu_items (name, price, img, description) VALUES (?,?,?,?)";
+  db.query(q, [name, price, img, description], (err, data) => {
+    if (err) return res.status(500).json({ error: err.sqlMessage || "Insert failed" });
+    return res.json(data);
+  });
+} );
+
+app.delete("/api/menu/:id", (req, res) => {
+  const { id } = req.params;
+  const q = "DELETE FROM menu_items WHERE id = ?";
+  db.query(q, [id], (err, result) => {
+    if (err) return res.status(500).json(err);
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: "Item is  not found" });
     }
+    return res.json({ message: "Item is deleted" });
+  });
+} );
 
-    const menuItems = await readData();
-    const newItem = {
-      id: Date.now(),
-      name: String(name),
-      price: Number(price),
-      img: String(img),
-      description: String(description),
-    };
-
-    menuItems.push(newItem);
-    await saveData(menuItems);
-    res.status(201).json(newItem);
-  } catch (err) {
-    res.status(500).json({ error: "Could not save data file" });
+app.put("/api/menu/:id", (req, res) => {
+  const { id } = req.params;
+  const { name, price, img, description } = req.body;
+  if (!name || !price || !img || !description) {
+    return res.status(400).json({ error: "All fields are required " });
   }
-});
 
-app.get("/", async (req, res) => {
-  res.json("Default API, Server is Running");
+  const q = "UPDATE menu_items SET name = ?, price = ?, img = ?, description = ? WHERE id = ?";
+  db.query(q, [name, price, img, description, id], (err, result) => {
+    if (err) return res.status(500).json(err);
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: "Item not found" });
+    }
+    return res.json({ message: "Item updated" });
+  });
 });
 
 app.listen(5000, () => {
