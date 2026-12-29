@@ -70,13 +70,51 @@ app.put("/api/menu/:id", (req, res) => {
 
   const q = "UPDATE menu_items SET name = ?, price = ?, img = ?, description = ? WHERE id = ?";
   db.query(q, [name, price, img, description, id], (err, result) => {
+  if (err) return res.status(500).json(err);
+     if (result.affectedRows === 0) {
+      return res.status(404).json({ error: "Item is not found" });
+     }
+    return res.json({ message: "Item Updated " });
+  }  );
+
+} );
+
+app.get("/api/cart", (req, res) => {
+  const q = "SELECT * FROM cart_items";
+  db.query(q, (err, data) => {
+    if (err) return res.status(500).json(err);
+    return res.json(data);
+  });
+
+} );
+
+app.post("/api/cart", (req, res) => {
+  const { menu_item_id } = req.body;
+  if (!menu_item_id) {
+    return res.status(400).json({ error: "menu_item_id is required" });
+  }
+
+  const q = "INSERT INTO cart_items (menu_item_id) VALUES (?)";
+  db.query(q, [menu_item_id], (err, data) => {
+    if (err) return res.status(500).json({ error: err.sqlMessage || "Insert failed" });
+    return res.json(data);
+  }); 
+
+} );
+
+app.delete("/api/cart/:id", (req, res) => {
+  const { id } = req.params;
+  const q = "DELETE FROM cart_items WHERE id = ?";
+  db.query(q, [id], (err, result) => {
     if (err) return res.status(500).json(err);
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: "Item not found" });
     }
-    return res.json({ message: "Item updated" });
-  });
-});
+    return res.json({ message: "Item removed" });
+  } );
+
+} );
+
 
 app.listen(5000, () => {
   console.log("Connected to backend.");
