@@ -18,6 +18,7 @@ const db = mysql.createConnection({
   user: process.env.MYSQLUSER || "root",
   password: process.env.MYSQLPASSWORD || "",
   database: process.env.MYSQLDATABASE || "biteexpress",
+  decimalNumbers: true,
 });
 
 db.connect((err) => {
