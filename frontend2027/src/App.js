@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./Pages/Home";
 import Menu from "./Pages/Menu";
 import Contact from "./Pages/Contact";
@@ -11,31 +11,32 @@ import Footer from "./Components/Footer";
 import axios from "axios";
 import Cart from "./Pages/Cart";
 
-const App = ()=>{
+const App = () => {
   const addToCart = async (item) => {
     try {
-      await axios.post("http://localhost:5000/api/cart", { menu_item_id: item.id });
-    } 
-     catch (err) {
+      await axios.post(
+        "https://biteexpress-production.up.railway.app/api/cart",
+        { menu_item_id: item.id },
+      );
+    } catch (err) {
       console.log(err);
-
-     }
+    }
   };
 
-  return(
+  return (
     <Router>
-      <Navbar/>
+      <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/menu" element={<Menu addToCart={addToCart} />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact/>} />
-        <Route path="/tracker" element={<OrderTracker/>} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/tracker" element={<OrderTracker />} />
         <Route path="/manage" element={<ManageMenu />} />
       </Routes>
       <Footer />
     </Router>
-  )
-}
+  );
+};
 export default App;

@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import MenuItems from '../Components/MenuItems';
-import '../Styles/Menu.css';
-import burger from '../Assets/Cheeseburger.jpg';
-import pizza from '../Assets/Pepperoni-Pizza.jpg';
-import wings from '../Assets/chickenwings.jpg';
+import React, { useEffect, useState } from "react";
+import MenuItems from "../Components/MenuItems";
+import "../Styles/Menu.css";
+import burger from "../Assets/Cheeseburger.jpg";
+import pizza from "../Assets/Pepperoni-Pizza.jpg";
+import wings from "../Assets/chickenwings.jpg";
 
-const API = "http://localhost:5000/api/menu";
+const API = "https://biteexpress-production.up.railway.app/api/menu";
 
 const imageMap = {
   burger,

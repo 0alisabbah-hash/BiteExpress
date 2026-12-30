@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "../Styles/Cart.css";
 
-const API = "http://localhost:5000/api";
+const API = "https://biteexpress-production.up.railway.app/api";
 
 const Cart = () => {
   const [cart, setCart] = useState([]);

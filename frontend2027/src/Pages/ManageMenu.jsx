@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "../Styles/ManageMenu.css";
 
-const API = "http://localhost:5000/api/menu";
+const API = "https://biteexpress-production.up.railway.app/api/menu";
 const EMPTY = { name: "", price: "", img: "", description: "" };
 
 const ManageMenu = () => {
