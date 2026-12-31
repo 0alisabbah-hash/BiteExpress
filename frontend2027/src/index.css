@@ -14,7 +14,7 @@ code {
 body {
   min-height: 100vh;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
+    linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
     url("./Assets/slices.jpg");
   background-size: cover;
   background-position: center;

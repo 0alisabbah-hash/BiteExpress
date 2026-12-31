@@ -4,6 +4,7 @@ import "../Styles/Menu.css";
 import burger from "../Assets/Cheeseburger.jpg";
 import pizza from "../Assets/Pepperoni-Pizza.jpg";
 import wings from "../Assets/chickenwings.jpg";
+import salad from '../Assets/salad.jpg';
 
 const API = "https://biteexpress-production.up.railway.app/api/menu";
 
@@ -11,6 +12,7 @@ const imageMap = {
   burger,
   pizza,
   wings,
+  salad,
 };
 
 const Menu = ({ addToCart }) => {

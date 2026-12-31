@@ -163,6 +163,7 @@ const ManageMenu = () => {
               <option value="burger">burger</option>
               <option value="pizza">pizza</option>
               <option value="wings">wings</option>
+              <option value="salad">salad</option>
             </select>
             <input
               name="description"
