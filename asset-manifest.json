@@ -1,0 +1,20 @@
+{
+  "files": {
+    "main.css": "/BiteExpress/static/css/main.f8fb8e9f.css",
+    "main.js": "/BiteExpress/static/js/main.cc88e6d8.js",
+    "static/js/453.174c6690.chunk.js": "/BiteExpress/static/js/453.174c6690.chunk.js",
+    "static/media/slices.jpg": "/BiteExpress/static/media/slices.8cd9469d04b920e2cb20.jpg",
+    "static/media/Cheeseburger.jpg": "/BiteExpress/static/media/Cheeseburger.01dea9261a6af757aaff.jpg",
+    "static/media/chickenwings.jpg": "/BiteExpress/static/media/chickenwings.b85b34ceda74c5071b97.jpg",
+    "static/media/Pepperoni-Pizza.jpg": "/BiteExpress/static/media/Pepperoni-Pizza.02a434b4a2d4f4004ed1.jpg",
+    "static/media/salad.jpg": "/BiteExpress/static/media/salad.da76a8c9a2a7d206015d.jpg",
+    "index.html": "/BiteExpress/index.html",
+    "main.f8fb8e9f.css.map": "/BiteExpress/static/css/main.f8fb8e9f.css.map",
+    "main.cc88e6d8.js.map": "/BiteExpress/static/js/main.cc88e6d8.js.map",
+    "453.174c6690.chunk.js.map": "/BiteExpress/static/js/453.174c6690.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.f8fb8e9f.css",
+    "static/js/main.cc88e6d8.js"
+  ]
+}
